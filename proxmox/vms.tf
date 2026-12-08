@@ -1,6 +1,6 @@
 resource "proxmox_virtual_environment_vm" "dnsmasq" {
   name      = "dnsmasq"
-  node_name = "pve-i3"
+  node_name = "homelab"
   vm_id     = 100
 
   on_boot = true
@@ -34,7 +34,7 @@ resource "proxmox_virtual_environment_vm" "dnsmasq" {
 
 resource "proxmox_virtual_environment_vm" "control_plane" {
   name      = "control-plane"
-  node_name = "pve-i3"
+  node_name = "homelab"
   vm_id     = 101
 
   on_boot = true
@@ -63,6 +63,14 @@ resource "proxmox_virtual_environment_vm" "control_plane" {
     iothread     = true
   }
 
+  cdrom {
+    file_id   = "local:iso/talos-v1.13.8.iso"
+    interface = "ide2"
+  }
+
+  // boot_order = ["ide2", "scsi0", "net0"]
+  boot_order = ["scsi0", "ide2", "net0"]
+
   network_device {
     bridge      = "vmbr0"
     mac_address = "BC:24:11:13:D5:30"
@@ -72,7 +80,7 @@ resource "proxmox_virtual_environment_vm" "control_plane" {
 
 resource "proxmox_virtual_environment_vm" "worker_01" {
   name      = "worker-01"
-  node_name = "pve-i3"
+  node_name = "homelab"
   vm_id     = 102
 
   on_boot = true
@@ -101,6 +109,14 @@ resource "proxmox_virtual_environment_vm" "worker_01" {
     iothread     = true
   }
 
+  cdrom {
+    file_id   = "local:iso/talos-v1.13.8.iso"
+    interface = "ide2"
+  }
+
+  // boot_order = ["ide2", "scsi0", "net0"]
+  boot_order = ["scsi0", "ide2", "net0"]
+
   network_device {
     bridge      = "vmbr0"
     mac_address = "BC:24:11:56:E0:0B"
@@ -110,7 +126,7 @@ resource "proxmox_virtual_environment_vm" "worker_01" {
 
 resource "proxmox_virtual_environment_vm" "worker_02" {
   name      = "worker-02"
-  node_name = "pve-i3"
+  node_name = "homelab"
   vm_id     = 103
 
   on_boot = true
@@ -139,10 +155,17 @@ resource "proxmox_virtual_environment_vm" "worker_02" {
     iothread     = true
   }
 
+  cdrom {
+    file_id   = "local:iso/talos-v1.13.8.iso"
+    interface = "ide2"
+  }
+
+  // boot_order = ["ide2", "scsi0", "net0"]
+  boot_order = ["scsi0", "ide2", "net0"]
+
   network_device {
     bridge      = "vmbr0"
     mac_address = "BC:24:11:21:19:E4"
     firewall    = true
   }
 }
-
