@@ -16,6 +16,10 @@ resource "proxmox_virtual_environment_vm" "dnsmasq" {
     type = "l26"
   }
 
+  memory {
+    dedicated = 512
+  }
+
   scsi_hardware = "virtio-scsi-single"
 
   disk {
@@ -24,6 +28,13 @@ resource "proxmox_virtual_environment_vm" "dnsmasq" {
     size         = 16
     iothread     = true
   }
+
+  cdrom {
+    file_id   = "local:iso/debian-13.8.0-amd64-netinst.iso"
+    interface = "ide2"
+  }
+
+  boot_order = ["scsi0", "ide2", "net0"]
 
   network_device {
     bridge      = "vmbr0"
