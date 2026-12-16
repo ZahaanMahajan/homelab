@@ -1,6 +1,6 @@
 image:
   repository: ghcr.io/zahaanmahajan/portfolio
-  tag: 58151c83ccb19ed1fc4015985b48e2e6cb6118cd
+  tag: 4220f4ddaf00bf2f57f3c60017aeeb8946308cf9
   pullPolicy: IfNotPresent
 
 imagePullSecrets:
